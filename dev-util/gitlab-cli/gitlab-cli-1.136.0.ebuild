@@ -6,7 +6,7 @@ EAPI=9
 inherit go-module shell-completion sysroot
 
 # update on every bump
-GIT_COMMIT=97b6c4d8327a8c49a4059d71a4a8fff8c78bec5f
+GIT_COMMIT=bf1be9739f45835bad0e65799f879eb4bdb41625
 
 DESCRIPTION="the official gitlab command line interface"
 HOMEPAGE="https://gitlab.com/gitlab-org/cli"
