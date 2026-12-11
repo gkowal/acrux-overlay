@@ -1,0 +1,27 @@
+#!/sbin/openrc-run
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+description="Backrest backup orchestrator"
+
+user="${BACKREST_USER:-root}"
+group="${BACKREST_GROUP:-root}"
+
+command="/usr/bin/backrest"
+command_args="${BACKREST_OPTS}"
+command_background="true"
+command_user="${user}:${group}"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/var/log/backrest/${RC_SVCNAME}.log"
+error_log="/var/log/backrest/${RC_SVCNAME}.log"
+
+depend() {
+	need loopback
+	use net logger
+}
+
+start_pre() {
+	checkpath -q -d -m 0750 -o "${user}:${group}" /var/lib/backrest
+	checkpath -q -d -m 0750 -o "${user}:${group}" /etc/backrest
+	checkpath -q -d -m 0755 -o "${user}:${group}" /var/log/backrest
+}

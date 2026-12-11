@@ -1,0 +1,18 @@
+# Configuration for /etc/init.d/backrest
+
+# User and group to run backrest as
+BACKREST_USER="root"
+BACKREST_GROUP="root"
+
+# Listen address for the Web UI
+export BACKREST_PORT="127.0.0.1:9898"
+
+# Data and configuration paths
+export BACKREST_DATA="/var/lib/backrest"
+export BACKREST_CONFIG="/etc/backrest/config.json"
+
+# Use system restic binary
+export BACKREST_RESTIC_COMMAND="/usr/bin/restic"
+
+# Additional command-line options for backrest
+BACKREST_OPTS=""

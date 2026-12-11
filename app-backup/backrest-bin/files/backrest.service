@@ -1,0 +1,22 @@
+[Unit]
+Description=Backrest backup orchestrator
+Documentation=https://garethgeorge.github.io/backrest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+Environment="BACKREST_PORT=127.0.0.1:9898"
+Environment="BACKREST_DATA=/var/lib/backrest"
+Environment="BACKREST_CONFIG=/etc/backrest/config.json"
+Environment="BACKREST_RESTIC_COMMAND=/usr/bin/restic"
+StateDirectory=backrest
+ConfigurationDirectory=backrest
+ExecStart=/usr/bin/backrest
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
