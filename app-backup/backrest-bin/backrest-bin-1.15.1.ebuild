@@ -18,7 +18,7 @@ S="${WORKDIR}"
 
 LICENSE="GPL-3+"
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="amd64"
 
 RDEPEND=">=app-backup/restic-0.20.0"
 
