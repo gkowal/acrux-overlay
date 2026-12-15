@@ -96,7 +96,7 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}"/paraview-6.2.0-avoid_file_collisions.patch
+	"${FILESDIR}"/paraview-6.2.1-avoid_file_collisions.patch
 )
 
 # false positive when checking for available HDF5 interface, bug #904731
