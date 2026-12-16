@@ -10,7 +10,20 @@ inherit cmake rocm cuda
 DESCRIPTION="Port of Facebook's LLaMA model in C/C++"
 HOMEPAGE="https://github.com/ggml-org/llama.cpp"
 
-SRC_URI="https://github.com/ggml-org/llama.cpp/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz"
+SHADERC_REV="b64fd42c4a2a9d501c47aca5d3571f7673a5e9cc"
+GLSLANG_REV="e1b562a8bed273a02f30b59b66a5d499793cede5"
+SPIRV_TOOLS_REV="ef96ed763b43b59b33b31b362f09a02b729fa1c9"
+SPIRV_HEADERS_REV="04fd3caa1e8267e4d95c806cad901181728e1006"
+
+SRC_URI="
+	https://github.com/ggml-org/llama.cpp/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	vulkan? (
+		https://github.com/google/shaderc/archive/${SHADERC_REV}.tar.gz -> shaderc-${SHADERC_REV}.tar.gz
+		https://github.com/KhronosGroup/glslang/archive/${GLSLANG_REV}.tar.gz -> glslang-${GLSLANG_REV}.tar.gz
+		https://github.com/KhronosGroup/SPIRV-Tools/archive/${SPIRV_TOOLS_REV}.tar.gz -> SPIRV-Tools-${SPIRV_TOOLS_REV}.tar.gz
+		https://github.com/KhronosGroup/SPIRV-Headers/archive/${SPIRV_HEADERS_REV}.tar.gz -> SPIRV-Headers-${SPIRV_HEADERS_REV}.tar.gz
+	)
+"
 S="${WORKDIR}/llama.cpp-${PV}"
 
 LICENSE="MIT"
@@ -45,6 +58,11 @@ BDEPEND="
 
 src_prepare() {
 	default
+	if use vulkan; then
+		mv "${WORKDIR}/glslang-${GLSLANG_REV}" "${WORKDIR}/shaderc-${SHADERC_REV}/third_party/glslang" || die
+		mv "${WORKDIR}/SPIRV-Tools-${SPIRV_TOOLS_REV}" "${WORKDIR}/shaderc-${SHADERC_REV}/third_party/spirv-tools" || die
+		mv "${WORKDIR}/SPIRV-Headers-${SPIRV_HEADERS_REV}" "${WORKDIR}/shaderc-${SHADERC_REV}/third_party/spirv-headers" || die
+	fi
 	use cuda && cuda_src_prepare
 	cmake_src_prepare
 }
@@ -79,6 +97,12 @@ src_configure() {
 		mycmakeargs+=(
 			-DGPU_TARGETS="$(get_amdgpu_flags)"
 			-DAMDGPU_TARGETS="$(get_amdgpu_flags)"
+		)
+	fi
+
+	if use vulkan; then
+		mycmakeargs+=(
+			-DGGML_VULKAN_SHADERC_SOURCE_DIR="${WORKDIR}/shaderc-${SHADERC_REV}"
 		)
 	fi
 
