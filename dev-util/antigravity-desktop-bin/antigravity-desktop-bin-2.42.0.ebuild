@@ -56,8 +56,16 @@ src_install() {
 		fperms +x "/opt/${PN}/${f}"
 	done < <(find . -type f -executable)
 
-	# Create launch wrapper symlink
-	dosym -r "/opt/${PN}/antigravity" "/usr/bin/antigravity"
+	# Create launch wrapper symlink (upstream renamed the launcher in 2.42.0)
+	local launcher=""
+	for launcher in antigravity antigravity-app; do
+		if [[ -x "${ED}/opt/${PN}/${launcher}" ]]; then
+			break
+		fi
+		launcher=""
+	done
+	[[ -n ${launcher} ]] || die "No Antigravity launcher found in ${ED}/opt/${PN}"
+	dosym -r "/opt/${PN}/${launcher}" "/usr/bin/antigravity"
 
 	# Extract icon.png from resources/app.asar and install system-wide icon
 	python3 -c '
