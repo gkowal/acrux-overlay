@@ -5,6 +5,9 @@
 		<email>grzegorz@gkowal.info</email>
 		<name>Grzegorz Kowal</name>
 	</maintainer>
+	<use>
+		<flag name="cli">Install the opencode command as a symlink to the bundled CLI</flag>
+	</use>
 	<upstream>
 		<bugs-to>https://opencode.ai</bugs-to>
 		<remote-id type="github">anomalyco/opencode</remote-id>
