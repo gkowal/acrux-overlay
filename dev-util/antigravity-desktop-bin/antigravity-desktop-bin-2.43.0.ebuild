@@ -7,7 +7,7 @@ inherit desktop xdg
 
 DESCRIPTION="Google Antigravity Desktop Client (binary version)"
 HOMEPAGE="https://antigravity.google"
-BUILD_ID="6194469217894400"
+BUILD_ID="5263520628080640"
 SRC_URI="https://storage.googleapis.com/antigravity-public/antigravity-hub/${PV}-${BUILD_ID}/linux-x64/Antigravity.tar.gz -> ${P}.tar.gz"
 
 S="${WORKDIR}/Antigravity-x64"
@@ -56,7 +56,7 @@ src_install() {
 		fperms +x "/opt/${PN}/${f}"
 	done < <(find . -type f -executable)
 
-	# Create launch wrapper symlink (upstream renamed the launcher in 2.42.0)
+	# Create launch wrapper symlink (upstream launcher name may vary)
 	local launcher=""
 	for launcher in antigravity antigravity-app; do
 		if [[ -x "${ED}/opt/${PN}/${launcher}" ]]; then
