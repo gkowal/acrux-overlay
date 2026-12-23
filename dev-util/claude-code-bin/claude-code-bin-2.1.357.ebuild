@@ -9,22 +9,13 @@ HOMEPAGE="
 	https://claude.com/product/claude-code
 	https://code.claude.com/docs/en/overview
 "
-SRC_URI="
-	amd64? (
-		https://github.com/anthropics/claude-code/releases/download/v${PV}/claude-linux-x64.tar.gz
-			-> ${P}-amd64.tar.gz
-	)
-	arm64? (
-		https://github.com/anthropics/claude-code/releases/download/v${PV}/claude-linux-arm64.tar.gz
-			-> ${P}-arm64.tar.gz
-	)
-"
+SRC_URI="https://github.com/anthropics/claude-code/releases/download/v${PV}/claude-linux-x64.tar.gz -> ${P}-amd64.tar.gz"
 
 S="${WORKDIR}"
 
 LICENSE="all-rights-reserved"
 SLOT="0"
-KEYWORDS="amd64 arm64"
+KEYWORDS="amd64"
 RESTRICT="bindist mirror strip"
 
 QA_PREBUILT="usr/bin/claude"
