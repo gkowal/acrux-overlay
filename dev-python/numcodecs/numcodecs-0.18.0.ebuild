@@ -18,6 +18,7 @@ KEYWORDS="amd64"
 
 RDEPEND="
 	>=dev-python/numpy-2.0[${PYTHON_USEDEP}]
+	dev-python/packaging[${PYTHON_USEDEP}]
 	dev-python/typing-extensions[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}"
