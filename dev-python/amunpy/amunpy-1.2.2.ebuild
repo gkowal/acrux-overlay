@@ -9,12 +9,12 @@ PYTHON_COMPAT=( python3_{11..14} )
 inherit distutils-r1
 
 DESCRIPTION="A high-performance Python interface for the analysis of AMUN code simulations"
-HOMEPAGE="https://amuncode.org/ https://gitlab.com/gkowal/amunpy"
-SRC_URI="https://gitlab.com/gkowal/amunpy/-/archive/v${PV}/${PN}-v${PV}.tar.bz2"
+HOMEPAGE="https://amuncode.org/ https://gitlab.com/plasma-codes/amunpy"
+SRC_URI="https://gitlab.com/plasma-codes/amunpy/-/archive/v${PV}/${PN}-v${PV}.tar.bz2"
 
 S="${WORKDIR}/${PN}-v${PV}"
 
-LICENSE="GPL-3"
+LICENSE="GPL-3+"
 SLOT="0"
 KEYWORDS="amd64"
 

@@ -16,7 +16,7 @@
       <name>Grzegorz Kowal</name>
     </maintainer>
     <remote-id type="pypi">amunpy</remote-id>
-    <remote-id type="gitlab">gkowal/amunpy</remote-id>
-    <bugs-to>https://gitlab.com/gkowal/amunpy/-/issues</bugs-to>
+    <remote-id type="gitlab">plasma-codes/amunpy</remote-id>
+    <bugs-to>https://gitlab.com/plasma-codes/amunpy/-/issues</bugs-to>
   </upstream>
 </pkgmetadata>
