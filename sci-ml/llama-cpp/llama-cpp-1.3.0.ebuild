@@ -21,7 +21,8 @@ SRC_URI="
 		https://github.com/google/shaderc/archive/${SHADERC_REV}.tar.gz -> shaderc-${SHADERC_REV}.tar.gz
 		https://github.com/KhronosGroup/glslang/archive/${GLSLANG_REV}.tar.gz -> glslang-${GLSLANG_REV}.tar.gz
 		https://github.com/KhronosGroup/SPIRV-Tools/archive/${SPIRV_TOOLS_REV}.tar.gz -> SPIRV-Tools-${SPIRV_TOOLS_REV}.tar.gz
-		https://github.com/KhronosGroup/SPIRV-Headers/archive/${SPIRV_HEADERS_REV}.tar.gz -> SPIRV-Headers-${SPIRV_HEADERS_REV}.tar.gz
+		https://github.com/KhronosGroup/SPIRV-Headers/archive/${SPIRV_HEADERS_REV}.tar.gz
+			-> SPIRV-Headers-${SPIRV_HEADERS_REV}.tar.gz
 	)
 "
 S="${WORKDIR}/llama.cpp-${PV}"
@@ -61,7 +62,8 @@ src_prepare() {
 	if use vulkan; then
 		mv "${WORKDIR}/glslang-${GLSLANG_REV}" "${WORKDIR}/shaderc-${SHADERC_REV}/third_party/glslang" || die
 		mv "${WORKDIR}/SPIRV-Tools-${SPIRV_TOOLS_REV}" "${WORKDIR}/shaderc-${SHADERC_REV}/third_party/spirv-tools" || die
-		mv "${WORKDIR}/SPIRV-Headers-${SPIRV_HEADERS_REV}" "${WORKDIR}/shaderc-${SHADERC_REV}/third_party/spirv-headers" || die
+		mv "${WORKDIR}/SPIRV-Headers-${SPIRV_HEADERS_REV}" \
+			"${WORKDIR}/shaderc-${SHADERC_REV}/third_party/spirv-headers" || die
 	fi
 	use cuda && cuda_src_prepare
 	cmake_src_prepare
